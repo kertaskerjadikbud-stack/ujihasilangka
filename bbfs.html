@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BBFS FULL FITUR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+
+<div class="bg-white shadow-xl rounded-xl p-6 w-full max-w-3xl">
+<h1 class="text-2xl font-bold text-center mb-4">BBFS 423D FULL FITUR</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+  <div>
+    <label class="font-semibold">AS + KOP</label>
+    <select id="askop" class="w-full border p-2 rounded" onchange="proses()">
+      <option value="">Pilih</option>
+      <option>0</option><option>1</option><option>2</option><option>3</option>
+      <option>4</option><option>5</option><option>6</option><option>7</option>
+      <option>8</option><option>9</option>
+    </select>
+  </div>
+
+  <div>
+    <label class="font-semibold">AS</label>
+    <select id="as" class="w-full border p-2 rounded" onchange="proses()">
+      <option value="">Pilih</option>
+      <option>0</option><option>1</option><option>2</option><option>3</option>
+      <option>4</option><option>5</option><option>6</option><option>7</option>
+      <option>8</option><option>9</option>
+    </select>
+  </div>
+
+  <div>
+    <label class="font-semibold">EKOR</label>
+    <select id="ekor" class="w-full border p-2 rounded" onchange="proses()">
+      <option value="">Pilih</option>
+      <option>0</option><option>1</option><option>2</option><option>3</option>
+      <option>4</option><option>5</option><option>6</option><option>7</option>
+      <option>8</option><option>9</option>
+    </select>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+  <div class="bg-slate-50 p-3 rounded">
+    <b>BBFS AS+KOP</b>
+    <div id="bbfs1" class="tracking-widest text-lg"></div>
+  </div>
+  <div class="bg-slate-50 p-3 rounded">
+    <b>BBFS AS</b>
+    <div id="bbfs2" class="tracking-widest text-lg"></div>
+  </div>
+  <div class="bg-slate-50 p-3 rounded">
+    <b>BBFS EKOR</b>
+    <div id="bbfs3" class="tracking-widest text-lg"></div>
+  </div>
+</div>
+
+<div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="bg-green-50 p-3 rounded">
+    AS+KOP ∩ AS = <span id="cr1" class="font-bold text-green-700"></span>
+  </div>
+  <div class="bg-blue-50 p-3 rounded">
+    AS+KOP ∩ EKOR = <span id="cr2" class="font-bold text-blue-700"></span>
+  </div>
+  <div class="bg-yellow-50 p-3 rounded">
+    AS ∩ EKOR = <span id="cr3" class="font-bold text-yellow-700"></span>
+  </div>
+  <div class="bg-red-50 p-3 rounded text-center">
+    <b>CRASS UTAMA (3 DATA)</b><br>
+    <span id="crMain" class="text-red-600 text-3xl font-extrabold tracking-widest"></span>
+  </div>
+</div>
+
+<div class="mt-4 text-center">
+<button onclick="resetAll()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Reset</button>
+</div>
+
+</div>
+
+<script>
+const dataASKOP = {
+ "1":"89012345","2":"90123456","3":"12034567","4":"12345678",
+ "5":"23456789","6":"34567890","7":"45678901","8":"56789012",
+ "9":"67890123","0":"78901234"
+};
+
+const dataAS = {
+ "0":"34056789","1":"23456790","2":"12345680","3":"12356789",
+ "4":"23457890","5":"12357890","6":"13467809","7":"34567890",
+ "8":"12567890","9":"23467890"
+};
+
+const dataEKOR = {
+ "0":"67891234","1":"78902345","2":"89013456","3":"90124567",
+ "4":"12305678","5":"12346789","6":"23457890","7":"34568901",
+ "8":"45679012","9":"56780123"
+};
+
+function irisan(a,b){
+ let r="";
+ for(let i of a){
+   if(b.includes(i) && !r.includes(i)) r+=i;
+ }
+ return r;
+}
+
+function proses(){
+ let a = dataASKOP[askop.value]||"";
+ let b = dataAS[as.value]||"";
+ let c = dataEKOR[ekor.value]||"";
+
+ bbfs1.innerText=a; bbfs2.innerText=b; bbfs3.innerText=c;
+
+ cr1.innerText = irisan(a,b);
+ cr2.innerText = irisan(a,c);
+ cr3.innerText = irisan(b,c);
+ crMain.innerText = irisan(irisan(a,b),c);
+}
+
+function resetAll(){
+ askop.value=""; as.value=""; ekor.value="";
+ bbfs1.innerText=""; bbfs2.innerText=""; bbfs3.innerText="";
+ cr1.innerText=""; cr2.innerText=""; cr3.innerText=""; crMain.innerText="";
+}
+</script>
+
+</body>
+</html>
